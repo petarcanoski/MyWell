@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 14%;
+  --card-foreground: 210 40% 98%;
+  --primary: 262 83% 58%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 217 33% 20%;
+  --muted-foreground: 215 20% 65%;
+  --border: 217 33% 24%;
+  --radius: 0.75rem;
+}
+
+body {
+  @apply min-h-screen bg-background text-foreground antialiased;
+  background-image: radial-gradient(circle at top right, rgba(124, 58, 237, 0.25), transparent 40%),
+    linear-gradient(180deg, rgba(99, 102, 241, 0.04), rgba(236, 72, 153, 0.02));
+}
+
+/* Gradient card utility */
+.gradient-card {
+  background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(236,72,153,0.06));
+  border: 1px solid rgba(99,102,241,0.08);
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms;
+}
+
+/* Animated card hover */
+.animated-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* Emoji bounce for interactions */
+@keyframes emoji-bounce {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-6px) scale(1.05); }
+  60% { transform: translateY(0) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+.emoji-bounce {
+  display: inline-block;
+  animation: emoji-bounce 900ms ease-in-out;
+}
+
+/* Subtle pulse for call-to-action buttons */
+@keyframes pulse-soft { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+.pulse-soft:hover { animation: pulse-soft 800ms ease-in-out; }
+
+/* Mobile spacing tweaks */
+@media (max-width: 640px) {
+  .container { padding: 0.75rem; }
+  .card-grid { grid-template-columns: 1fr !important; }
+}
+
